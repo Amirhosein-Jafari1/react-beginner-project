@@ -31,7 +31,6 @@ export default function PostsPage() {
 
     const handleDelete = async (id) => {
         const res = await deletePostService();
-        console.log(res)
         if(res.status === 200) {
             alert('عملیات با موفقیت انجام شد!');
             setPosts(posts.filter((post) => post.id !== id));
