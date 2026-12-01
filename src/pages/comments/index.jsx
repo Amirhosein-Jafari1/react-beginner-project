@@ -3,16 +3,25 @@ import { deleteCommentService, getCommentsService } from "../../services/comment
 import { FaPlus } from "react-icons/fa";
 import CommentsTable from "./_components/CommentsTable";
 import { Link } from "react-router";
+import ErrorMessage from "../../components/ErrorMessage";
+import Loading from "../../components/Loading";
 
 export default function CommentsPage() {
     const [comments, setComments] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     const handleGetComments = async () => {
+        setLoading(true);
+        setError(null);
         try {
             const data = await getCommentsService();
             setComments(data || []);
         } catch (error) {
             console.log(error);
+            setError("دریافت اطلاعات با مشکل مواجه شد!")
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -28,6 +37,10 @@ export default function CommentsPage() {
         }
     };
 
+    if(error) {
+        return <ErrorMessage message={error} onRetry={handleGetComments}/>
+    };
+
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
@@ -38,7 +51,7 @@ export default function CommentsPage() {
                 </Link>
             </div>
 
-            <CommentsTable comments={comments} handleDelete={handleDelete} />
+            {loading ? <Loading/> : <CommentsTable comments={comments} handleDelete={handleDelete} />}
         </div>
     );
 }

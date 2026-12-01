@@ -25,7 +25,6 @@ export default function AddCommentPage() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         const res = commentToEdit ? await updateCommentService(formData, commentToEdit.id) : await createCommentService(formData);
-        console.log(res);
         if(res.status === 201 || res.status === 200) {
             alert("عملیات با موفقیت انجام شد!" + res.data.id);
             setFormData({name: '', email: '', body: ''});

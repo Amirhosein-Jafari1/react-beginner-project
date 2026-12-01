@@ -20,7 +20,6 @@ export default function Sidebar() {
                         <SidebarItem to="/posts">پست ها</SidebarItem>
                         <SidebarItem to="/comments">کامنت ها</SidebarItem>
                         <SidebarItem to="/tasks">تسک ها</SidebarItem>
-                        <SidebarItem to="/gallery">گالری</SidebarItem>
                 </ul>
             </div>
         </div>
