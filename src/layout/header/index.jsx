@@ -1,12 +1,16 @@
 export default function Header() {
     return(
-        <div className="fixed top-0 left-0 pr-64 bg-blue-300 dark:bg-gray-900 w-full h-16">
-            <div className="flex justify-between items-center h-full p-2">
+        <div className="fixed top-0 left-0 pr-64 bg-white dark:bg-[#211D35] w-full h-16">
+            <div className="flex justify-between items-center h-full p-5">
                 <div>
                     <h1>امروز 20 آبان</h1>
                 </div>
-                <div>
-                    <h1>مدیر سیستم</h1>
+                <div className="flex items-center gap-2">
+                    <div className="">
+                        <h1 className="text-md">مدیر سیستم</h1>
+                        <p className="text-sm">Amirhosein</p>
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-violet-500 dark:bg-violet-400 flex items-center justify-center text-white shadow text-md">A</div>
                 </div>
             </div>
         </div>

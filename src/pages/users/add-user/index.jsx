@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { createUserService, updateUserService } from "../../../services/users";
 import { useLocation, useNavigate } from "react-router";
+import Input from "../../../components/Input";
 
 
 export default function AddUserPage() {
@@ -38,60 +39,58 @@ export default function AddUserPage() {
 
     return(
         <div className="max-w-2xl mx-auto p-6">
-            <h1 className="text-3xl font-bold text-center mb-8 text-gray-800 dark:text-gray-100">{userToEdit ? 'ویرایش کاربر' : 'افزودن کاربر'}</h1>
+            <h1 className="text-3xl font-bold text-center mb-8">{userToEdit ? 'ویرایش کاربر' : 'افزودن کاربر'}</h1>
 
             <form 
                 onSubmit={handleSubmit}
-                className="bg-white dark:bg-gray-700 shadow-lg rounded-lg p-8"
+                className="bg-white	dark:bg-[#29243D] shadow-lg rounded-lg p-8"
             >
                 <div className="mb-6">
                     <label htmlFor="name" className="block text-gray-700 dark:text-gray-100 font-medium mb-2">نام</label>
-                    <input 
+                    <Input 
                         type="text"
                         id="name"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder="نام خود را وارد کنید"
+                        required
                     />
                 </div>
 
                 <div className="mb-6">
                     <label htmlFor="email" className="block text-gray-700 dark:text-gray-100  font-medium mb-2">ایمیل</label>
-                    <input 
+                    <Input 
                         type="email"
                         id="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder="ایمیل خود را وارد کنید"
+                        required
                     />
                 </div>
 
                 <div className="mb-6">
                     <label htmlFor="phone" className="block text-gray-700 dark:text-gray-100  font-medium mb-2">شماره موبایل</label>
-                    <input 
+                    <Input 
                         type="tel"
                         id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder="شماره موبایل خود را وارد کنید"
                     />
                 </div>
 
                 <div className="mb-6">
                     <label htmlFor="website" className="block text-gray-700 dark:text-gray-100  font-medium mb-2">وبسایت</label>
-                    <input 
+                    <Input 
                         type="url"
                         id="website"
                         name="website"
                         value={formData.website}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder=" وبسایت خود را وارد کنید"
                     />
                 </div>
@@ -99,7 +98,7 @@ export default function AddUserPage() {
                 <div className="flex justify-center">
                     <button
                         type="submit"
-                        className="bg-blue-600 hover:bg-blue-700 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
+                        className="bg-violet-500 dark:bg-violet-400 hover:bg-violet-600 dark:hover:bg-violet-300 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
                     >
                        {userToEdit ? 'ویرایش' : 'ثبت'}
                     </button>

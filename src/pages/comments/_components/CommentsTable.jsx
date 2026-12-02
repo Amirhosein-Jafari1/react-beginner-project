@@ -5,7 +5,7 @@ export default function CommentsTable({comments, handleDelete}) {
     return(
         <div className="flex flex-col items-center justify-center rounded-2xl overflow-hidden">
             <table className="table-auto w-full text-center">
-                <thead className="bg-blue-400 dark:bg-blue-900">
+                <thead className="bg-violet-100 dark:bg-[#211D35]">
                     <tr>
                         <th className="px-4 py-2">#</th>
                         <th className="px-4 py-2">نام</th>
@@ -14,18 +14,18 @@ export default function CommentsTable({comments, handleDelete}) {
                         <th className="px-4 py-2">عملیات</th>
                     </tr>
                 </thead>
-                <tbody className="bg-gray-200  dark:bg-gray-700 ">
-                    {comments.slice(0, 12).map((comment) => (
-                        <tr key={comment.id} className="border-b ">
+                <tbody className="bg-white dark:bg-[#29243D] text-slate-600 dark:text-slate-300">
+                    {comments.slice(0, 10).map((comment) => (
+                        <tr key={comment.id} className="border-b border-violet-100 dark:border-violet-800/40 hover:bg-violet-50 dark:hover:bg-violet-500/10">
                             <td className="px-4 py-2">{comment.id}</td>
                             <td className="px-4 py-2">{comment.name}</td>
                             <td className="px-4 py-2">{comment.email}</td>
                             <td className="px-4 py-2">{comment.body}</td>
                             <td className="flex items-center gap-2 px-4 py-2">
-                                <Link to={`/comments/edit/${comment.id}`} className="text-blue-500" state={{ comment }} >
+                                <Link to={`/comments/edit/${comment.id}`} className="text-sky-500" state={{ comment }} >
                                     <FaEdit/>
                                 </Link>
-                                <button onClick={()=> handleDelete(comment.id)} className="text-red-500">
+                                <button onClick={()=> handleDelete(comment.id)} className="text-rose-500">
                                     <FaTrashAlt/>
                                 </button>
                             </td>

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { createCommentService, updateCommentService } from "../../../services/comments";
 import { useLocation, useNavigate } from "react-router";
+import Input from "../../../components/Input";
 
 export default function AddCommentPage() {
     const navigate = useNavigate();
@@ -37,51 +38,51 @@ export default function AddCommentPage() {
             <h1 className="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100">{commentToEdit ? 'ویرایش نظر' : 'افزودن نظر'}</h1>
             <form 
                 onSubmit={handleSubmit}
-                className="bg-white dark:bg-gray-700 shadow-lg rounded-lg p-8"
+                className="bg-white	dark:bg-[#29243D] shadow-lg rounded-lg p-8"
             >
                 <div className="mb-6">
                     <label htmlFor="name" className="block text-gray-700 dark:text-gray-100 font-medium mb-2">نام</label>
-                    <input 
+                    <Input 
                         type="text"
                         id="name"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder="نام خود را وارد کنید"
+                        required
                     />
                 </div>
 
                 <div className="mb-6">
                     <label htmlFor="email" className="block text-gray-700 dark:text-gray-100 font-medium mb-2">ایمیل</label>
-                    <input 
+                    <Input 
                         type="email"
                         id="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder="ایمیل خود را وارد کنید"
+                        required
                     />
                 </div>
 
                 <div className="mb-6">
                     <label htmlFor="body" className="block text-gray-700 dark:text-gray-100 font-medium mb-2">متن</label>
-                    <input 
+                    <Input 
                         type="text"
                         id="body"
                         name="body"
                         value={formData.body}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder=" متن نظر را وارد کنید"
+                        required
                     />
                 </div>
 
                 <div className="flex justify-center">
                     <button
                         type="submit"
-                        className="bg-blue-600 hover:bg-blue-700 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
+                        className="bg-violet-500 dark:bg-violet-400 hover:bg-violet-600 dark:hover:bg-violet-300 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
                     >
                        {commentToEdit ? 'ویرایش' : 'ثبت'} 
                     </button>

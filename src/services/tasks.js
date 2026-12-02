@@ -10,7 +10,7 @@ export const createTaskService = (data) => {
         url: "https://jsonplaceholder.typicode.com/todos",
         method: "POST",
         data,
-        header : {
+        headers: {
             "Content-Type" : "application/json; charset=UTF-8"
         }
     });
@@ -21,7 +21,7 @@ export const updateTaskService = (data,id) => {
         url: `https://jsonplaceholder.typicode.com/todos/${id}`,
         method: "PUT",
         data,
-        header : {
+        headers: {
             "Content-Type" : "application/json; charset=UTF-8"
         }
     });

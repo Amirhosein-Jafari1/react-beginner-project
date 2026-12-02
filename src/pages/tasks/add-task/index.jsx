@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createTaskService, updateTaskService } from "../../../services/tasks";
 import { useLocation, useNavigate } from "react-router";
+import Input from "../../../components/Input";
 
 export default function AddTaskPage() {
     const navigate = useNavigate();
@@ -36,18 +37,18 @@ export default function AddTaskPage() {
             <h1 className="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100">{taskToEdit ? 'ویرایش تسک' : 'افزودن تسک'}</h1>
             <form 
                 onSubmit={handleSubmit}
-                className="bg-white dark:bg-gray-700 shadow-lg rounded-lg p-8"
+                className="bg-white	dark:bg-[#29243D] shadow-lg rounded-lg p-8"
             >
                 <div className="mb-6">
                     <label htmlFor="title" className="block text-gray-700 dark:text-gray-100 font-medium mb-2">عنوان</label>
-                    <input 
+                    <Input 
                         type="text"
                         id="title"
                         name="title"
                         value={formData.title}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-300"
                         placeholder="عنوان تسک را وارد کنید"
+                        required
                     />
                 </div>
 
@@ -61,15 +62,16 @@ export default function AddTaskPage() {
                         name="completed"
                         checked={formData.completed}
                         onChange={handleChange}
-                        className="w-12  px-4 py-3 border border-gray-300 rounded-lg focus:outline-none"
+                        className="w-12  px-4 py-3 border border-gray-300 rounded-lg focus:outline-none accent-violet-500"
                         placeholder="وضعیت تسک را وارد کنید"
+                        required
                     />
                 </div>
 
                 <div className="flex justify-center">
                     <button
                         type="submit"
-                        className="bg-blue-600 hover:bg-blue-700 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
+                        className="bg-violet-500 dark:bg-violet-400 hover:bg-violet-600 dark:hover:bg-violet-300 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
                     >
                        {taskToEdit ? 'ویرایش' : 'ثبت'}
                     </button>

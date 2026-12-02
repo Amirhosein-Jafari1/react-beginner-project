@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: vazir;
-  src: url("./assets/fonts/Vazir.ttf") format("woff");
+  src: url("./assets/fonts/Vazir.woff") format("woff");
 }
 
 *{
@@ -17,4 +17,9 @@
   button {
     @apply cursor-pointer;
   }
+}
+
+body,
+  body * {
+    @apply transition-colors duration-150 ease-linear;
 }

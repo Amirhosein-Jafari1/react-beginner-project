@@ -10,7 +10,7 @@ export const createCommentService = (data) => {
         url: "https://jsonplaceholder.typicode.com/comments",
         method: "POST",
         data,
-        header: {
+        headers: {
             "Content-Type" : "application/json; charset=UTF-8"
         }
     })
@@ -21,7 +21,7 @@ export const updateCommentService = (data, id) => {
         url: `https://jsonplaceholder.typicode.com/comments/${id}`,
         method: "PUT",
         data,
-        header: {
+        headers: {
             "Content-Type" : "application/json; charset=UTF-8"
         }
     })

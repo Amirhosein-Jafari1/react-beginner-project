@@ -30,10 +30,12 @@ export default function CommentsPage() {
     }, []);
 
     const handleDelete = async (id) => {
-        const res = await deleteCommentService();
+        const res = await deleteCommentService(id);
         if(res.status === 200) {
             alert("عملیات با موفقیت انجام شد!");
-            setComments(comments.filter((comment) => comment.id !== id));
+            setComments((prevComments) =>
+                prevComments.filter((comment) => comment.id !== id)
+            );
         }
     };
 
@@ -45,7 +47,7 @@ export default function CommentsPage() {
         <div className="space-y-4">
             <div className="flex justify-between items-center">
                 <h1 className="text-2xl font-bold">مدیریت کامنت‌‌‌ها</h1>
-                <Link to={"/comments/add"} className="bg-blue-400 dark:bg-blue-600 px-4 py-2 flex items-center gap-2 rounded-md">
+                <Link to={"/comments/add"} className="bg-violet-500 dark:bg-violet-400 text-white px-4 py-2 flex items-center gap-2 rounded-md">
                     <FaPlus className="size-3"/>
                     <span>افزودن کامنت</span>
                 </Link>

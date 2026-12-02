@@ -30,10 +30,12 @@ export default function TasksPage() {
     }, []);
 
     const handleDelete = async (id) => {
-        const res = await deleteTaskService();
+        const res = await deleteTaskService(id);
         if(res.status === 200) {
-            setTasks(tasks.filter((task) => task.id !== id));
             alert("عملیات با موفقیت انجام شد!");
+            setTasks((prevTasks) =>
+                prevTasks.filter((task) => task.id !== id)
+            );
         }
     }
 
@@ -45,7 +47,7 @@ export default function TasksPage() {
         <div className="space-y-4">
             <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-bold">مدیریت تسک‌ها</h1>
-                <Link to={"/tasks/add"} className="bg-blue-400 dark:bg-blue-600 px-4 py-2 flex items-center gap-2 rounded-md">
+                <Link to={"/tasks/add"} className="bg-violet-500 dark:bg-violet-400 text-white px-4 py-2 flex items-center gap-2 rounded-md">
                     <FaPlus className="size-3"/>
                     <span>افزودن تسک</span>
                 </Link>

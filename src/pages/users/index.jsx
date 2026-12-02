@@ -33,7 +33,9 @@ export default function UsersPage() {
         const res = await deleteUserService(id);
         if(res.status === 200){
           alert('عملیات با موفقیت انجام شد!');
-          setUsers(users.filter( user => user.id !== id));
+          setUsers((prevUsers) =>
+            prevUsers.filter((user) => user.id !== id)
+          );
         }
     }
 
@@ -45,7 +47,7 @@ export default function UsersPage() {
         <div className="space-y-4">
             <div className="flex justify-between items-center">
                 <h1 className="text-2xl font-bold">مدیریت کاربران</h1>
-                <Link to={"/users/add"} className="bg-blue-400 dark:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center gap-2 shadow">
+                <Link to={"/users/add"} className="bg-violet-500 dark:bg-violet-400 text-white px-4 py-2 rounded-md flex items-center gap-2 shadow">
                     <FaUserPlus/>
                     <span>افزودن کاربر</span>
                 </Link>
