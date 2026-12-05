@@ -1,9 +1,18 @@
 export default function Header() {
+    const today = new Date();
+
+    const date = 
+    today.toLocaleDateString("fa-IR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+    });
+
     return(
         <div className="fixed top-0 left-0 pr-64 bg-white dark:bg-[#211D35] w-full h-16">
             <div className="flex justify-between items-center h-full p-5">
                 <div>
-                    <h1>امروز 20 آبان</h1>
+                    <h1>امروز {date}</h1>
                 </div>
                 <div className="flex items-center gap-2">
                     <div className="">
