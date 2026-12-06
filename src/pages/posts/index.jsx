@@ -31,7 +31,7 @@ export default function PostsPage() {
 
     const handleDelete = async (id) => {
         const res = await deletePostService(id);
-        if(res.status === 200) {
+        if (res.status === 200) {
             alert('عملیات با موفقیت انجام شد!');
             setPosts((prevPosts) =>
                 prevPosts.filter((post) => post.id !== id)
@@ -39,22 +39,20 @@ export default function PostsPage() {
         }
     };
 
-    if(error) {
-        return <ErrorMessage message={error} onRetry={handleGetPosts}/>
+    if (error) {
+        return <ErrorMessage message={error} onRetry={handleGetPosts} />
     };
 
-    return(
+    return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
-                <h1 className="font-bold text-2xl">مدیریت پست‌ها</h1>
-                <Link to={"/posts/add"} className="bg-violet-500 dark:bg-violet-400 px-4 py-2 rounded-md text-white flex items-center gap-2 shadow">
-                    <FaPlus className="size-3"/>
-                    <span>افزودن پست</span>
+                <h1 className="font-bold text-lg md:text-2xl">مدیریت پست‌ها</h1>
+                <Link to={"/posts/add"} className="bg-violet-500 dark:bg-violet-400 px-2 md:px-4 py-2 rounded-md text-white flex items-center gap-2 shadow">
+                    <FaPlus className="size-3" />
+                    <span className="hidden md:inline-block">افزودن پست</span>
                 </Link>
             </div>
-
-            {loading ? <Loading/> : <PostsTable posts={posts} handleDelete={handleDelete}/>}
-            
+            {loading ? <Loading /> : <PostsTable posts={posts} handleDelete={handleDelete} />}
         </div>
-    )
+    );
 }

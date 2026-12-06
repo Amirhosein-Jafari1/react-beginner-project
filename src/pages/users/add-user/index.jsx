@@ -18,7 +18,7 @@ export default function AddUserPage() {
     });
 
     const handleChange = (e) => {
-        const {name, value} = e.target;
+        const { name, value } = e.target;
         setFormData(prevState => ({
             ...prevState,
             [name]: value
@@ -28,26 +28,26 @@ export default function AddUserPage() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         const res = userToEdit ? await updateUserService(formData, userToEdit.id) : await createUserService(formData);
-        if(res.status === 201 || res.status === 200) {
+        if (res.status === 201 || res.status === 200) {
             // Here you would typically send the data to on API
             alert('عملیات موفقیت آمیز بود!' + res.data.id);
             // Clear form
-            setFormData({ name: '', email: '', phone: '', website: ''});
+            setFormData({ name: '', email: '', phone: '', website: '' });
             navigate(-1);
         };
     };
 
-    return(
+    return (
         <div className="max-w-2xl mx-auto p-6">
-            <h1 className="text-3xl font-bold text-center mb-8">{userToEdit ? 'ویرایش کاربر' : 'افزودن کاربر'}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-center mb-8">{userToEdit ? 'ویرایش کاربر' : 'افزودن کاربر'}</h1>
 
-            <form 
+            <form
                 onSubmit={handleSubmit}
                 className="bg-white	dark:bg-[#29243D] shadow-lg rounded-lg p-8"
             >
                 <div className="mb-6">
                     <label htmlFor="name" className="block text-gray-700 dark:text-gray-100 font-medium mb-2">نام</label>
-                    <Input 
+                    <Input
                         type="text"
                         id="name"
                         name="name"
@@ -60,7 +60,7 @@ export default function AddUserPage() {
 
                 <div className="mb-6">
                     <label htmlFor="email" className="block text-gray-700 dark:text-gray-100  font-medium mb-2">ایمیل</label>
-                    <Input 
+                    <Input
                         type="email"
                         id="email"
                         name="email"
@@ -73,7 +73,7 @@ export default function AddUserPage() {
 
                 <div className="mb-6">
                     <label htmlFor="phone" className="block text-gray-700 dark:text-gray-100  font-medium mb-2">شماره موبایل</label>
-                    <Input 
+                    <Input
                         type="tel"
                         id="phone"
                         name="phone"
@@ -85,7 +85,7 @@ export default function AddUserPage() {
 
                 <div className="mb-6">
                     <label htmlFor="website" className="block text-gray-700 dark:text-gray-100  font-medium mb-2">وبسایت</label>
-                    <Input 
+                    <Input
                         type="url"
                         id="website"
                         name="website"
@@ -100,7 +100,7 @@ export default function AddUserPage() {
                         type="submit"
                         className="bg-violet-500 dark:bg-violet-400 hover:bg-violet-600 dark:hover:bg-violet-300 transition-colors duration-300 rounded-lg text-white font-medium px-8! py-3 shadow-md "
                     >
-                       {userToEdit ? 'ویرایش' : 'ثبت'}
+                        {userToEdit ? 'ویرایش' : 'ثبت'}
                     </button>
                 </div>
             </form>
